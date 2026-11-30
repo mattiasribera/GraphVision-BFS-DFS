@@ -1,135 +1,99 @@
-# Graph Vision — BFS & DFS
+# Graph Vision — BFS y DFS
 
-**Estructura de Datos | Proyecto Final**
+Visualizador interactivo de recorridos BFS y DFS sobre grafos no dirigidos, hecho en C# con Windows Forms (.NET 8).
 
-Aplicación interactiva en **C# Windows Forms (.NET 8)** que implementa un **grafo no dirigido** con visualización en tiempo real de los algoritmos de recorrido **BFS (Búsqueda en Anchura)** y **DFS (Búsqueda en Profundidad)**.
+Proyecto final de la materia Estructura de Datos.
 
----
+## Qué hace
 
-## ✨ Funcionalidades
+### Algoritmos
 
-### 🧠 Algoritmos de recorrido
-- **BFS (Breadth-First Search)** — recorrido por niveles mediante cola FIFO. Muestra el estado de la cola en cada paso.
-- **DFS Iterativo** — recorrido en profundidad con pila explícita LIFO. Detecta aristas de retroceso (*back edges*) para identificar ciclos.
-- **DFS Recursivo** — versión clásica con visualización de la pila de llamadas simulada y *backtracking*.
+- **BFS (búsqueda en anchura)** con cola FIFO. Registra el nivel de cada nodo y muestra el estado de la cola en cada paso.
+- **DFS iterativo** con pila explícita. Marca las aristas de retroceso (*back edges*), que indican ciclos.
+- **DFS recursivo** que muestra la pila de llamadas simulada en cada paso, incluido el *backtracking*.
 
-### 🎮 Editor interactivo de grafos
+Cada algoritmo devuelve un `TraversalResult` con el orden de visita, las aristas del árbol de recorrido, las aristas de retroceso y una lista de pasos que la interfaz reproduce.
+
+### Editor de grafos
+
 | Acción | Cómo |
 |---|---|
-| **Agregar nodo** | Click en espacio vacío del canvas |
-| **Conectar nodos** | Click en nodo A → Click en nodo B |
-| **Mover nodo** | Arrastrarlo con el mouse |
-| **Eliminar nodo** | Click derecho sobre el nodo |
-| **Seleccionar origen** | Doble click sobre un nodo |
+| Agregar nodo | Click en un espacio vacío del lienzo |
+| Conectar nodos | Click en el nodo A y luego click en el nodo B |
+| Elegir nodo de origen | Click dos veces seguidas sobre el mismo nodo |
+| Mover nodo | Arrastrarlo con el botón izquierdo |
+| Eliminar nodo | Click derecho sobre el nodo |
+| Zoom | Rueda del mouse (de 0.2× a 5×, centrado en el cursor) |
+| Desplazar la vista | Arrastrar con el botón central |
 
-### 🎬 Animación automática
-- Presione **Ejecutar** → el algoritmo se reproduce automáticamente en tiempo real.
-- **Pausa/Reanudar** con botón o barra espaciadora.
-- **Velocidad ajustable**: 0.5×, 1×, 2×, 4×.
-- **Navegación manual**: botones Anterior / Siguiente para revisar paso a paso.
+También se pueden cargar grafos de ejemplo: un árbol de 8 nodos, un grafo de 9 nodos con ciclos y grafos aleatorios de 10 o 15 nodos.
 
-### 📐 Layouts de visualización
-- **Circular** — nodos distribuidos uniformemente en un círculo.
-- **Árbol** — disposición jerárquica por niveles BFS.
-- **Force-Directed** — algoritmo de Fruchterman-Reingold que minimiza cruces de aristas.
+### Animación
 
-### 🎨 Interfaz profesional
-- Tema oscuro moderno con paleta de colores neón.
-- **Panel de estructura interna** (cola/pila) con estilo 3D y flechas direccionales.
-- **Zoom** con rueda del ratón (0.2× a 5×).
-- **Pan** con arrastre de botón central.
-- **Glow pulsante** en el nodo activo durante la animación.
-- Cursor *hand* al pasar sobre nodos.
-- Resaltado de aristas: **celeste** (árbol de expansión), **magenta punteado** (retroceso/ciclos).
+- **Ejecutar** reproduce el recorrido paso a paso; **Pausa** lo detiene y reanuda; **Detener** limpia la visualización.
+- Velocidad ajustable: 0.5×, 1×, 2× y 4×.
+- Botones Anterior/Siguiente para revisar los pasos manualmente.
+- Atajos de teclado: `Espacio` (pausa), `←`/`→` (paso anterior/siguiente), `Esc` (detener).
+- Aristas del árbol de recorrido resaltadas en celeste y aristas de retroceso en magenta punteado.
 
----
+### Distribuciones (layouts)
 
-## 📋 Requisitos del sistema
+- **Circular**: nodos repartidos uniformemente en un círculo.
+- **Árbol**: niveles calculados con BFS desde el primer nodo.
+- **Force-Directed**: versión simplificada de Fruchterman-Reingold con fuerzas de atracción y repulsión.
 
-- **Sistema operativo**: Windows 10 / 11
-- **.NET SDK**: 8.0 o superior ([Descargar](https://dotnet.microsoft.com/download/dotnet/8.0))
-- **Windows Desktop Runtime**: 8.0 (incluido con el SDK)
-- **Visual Studio** (opcional): 2022+ o Visual Studio Insiders 2026
+## Stack
 
----
+- C# 12 / .NET 8 (`net8.0-windows`)
+- Windows Forms con dibujo propio mediante GDI+ (`System.Drawing`)
+- Sin dependencias externas
 
-## 🚀 Cómo ejecutar
+## Ejecutar localmente
 
-### Opción 1 — Terminal (recomendado)
+Requisitos: Windows 10/11 y el [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
+git clone https://github.com/mattiasribera/GraphVision-BFS-DFS.git
+cd GraphVision-BFS-DFS
 dotnet run
 ```
 
-### Opción 2 — Visual Studio
+También se puede abrir `GraphTraversal.csproj` en Visual Studio 2022 o posterior y ejecutar con `F5`.
 
-```powershell
-& "C:\Program Files\Microsoft Visual Studio\18\Insiders\Common7\IDE\devenv.exe" "GraphTraversal.csproj"
+La aplicación solo corre en Windows. En Linux o macOS el proyecto compila, pero no se puede ejecutar:
+
+```bash
+dotnet build -p:EnableWindowsTargeting=true
 ```
 
-Luego presione **`F5`** (Debug) o **`Ctrl+F5`** (sin debug).
-
-### Opción 3 — Ejecutable directo
-
-```powershell
-.\bin\Debug\net8.0-windows\GraphTraversal.exe
-```
-
----
-
-## 🏗️ Estructura del proyecto
+## Estructura
 
 ```
-ProyectoFinal/
-├── Models/
-│   ├── Graph.cs              — Clase principal del grafo (nodos, aristas, layouts)
-│   ├── GraphNode.cs          — Representación de un vértice
-│   └── TraversalResult.cs    — Record inmutable con el resultado del algoritmo
 ├── Algorithms/
-│   ├── BFS.cs                — BFS con captura de snapshots de la cola
-│   └── DFS.cs                — DFS iterativo y recursivo con detección de ciclos
+│   ├── BFS.cs              # BFS con captura de pasos
+│   └── DFS.cs              # DFS iterativo y recursivo con detección de aristas de retroceso
+├── Models/
+│   ├── Graph.cs            # lista de adyacencia y algoritmos de layout
+│   ├── GraphNode.cs        # vértice con posición y estado visual
+│   └── TraversalResult.cs  # resultado del recorrido y pasos (StepSnapshot)
 ├── Forms/
-│   └── MainForm.cs           — Interfaz gráfica completa (~960 líneas)
+│   └── MainForm.cs         # interfaz, dibujo del lienzo y animación
 ├── Utils/
-│   └── GraphGenerator.cs     — Generador de grafos de ejemplo y algoritmos de layout
-├── Program.cs                — Punto de entrada de la aplicación
-├── GraphTraversal.csproj     — Archivo de proyecto .NET 8.0 (Windows Forms)
-└── README.md                 — Este archivo
+│   └── GraphGenerator.cs   # grafos de ejemplo y aleatorios
+├── Program.cs
+└── GraphTraversal.csproj
 ```
 
----
+## Estado
 
-## 🛠️ Tecnologías utilizadas
+Proyecto académico.
 
-| Tecnología | Versión |
-|---|---|
-| C# | 12 (.NET 8.0) |
-| Windows Forms | — |
-| .NET SDK | 8.0.x |
-| Target Framework | `net8.0-windows` |
+- No hay pruebas automatizadas.
+- Toda la interfaz está en un solo formulario (`MainForm.cs`, unas 960 líneas).
+- El repositorio no incluye un archivo de licencia.
 
----
+## Referencias
 
-## 📊 Resultados de pruebas
-
-| Configuración | Nodos | Aristas | Algoritmo | Visitados | Ciclos | Tiempo |
-|---|---|---|---|---|---|---|
-| Árbol | 8 | 7 | BFS / DFS | 8/8 | 0 | <1 ms |
-| Grafo con ciclos | 9 | 12 | BFS | 9/9 | — | <1 ms |
-| Grafo con ciclos | 9 | 12 | DFS | 9/9 | 2 | <1 ms |
-| Aleatorio (10) | 10 | ~16 | BFS / DFS | 10/10 | — | <1 ms |
-| Aleatorio (15) | 15 | ~26 | BFS / DFS | 15/15 | — | <2 ms |
-
----
-
-## 📚 Referencias
-
-- Cormen, T. H. et al. (2009). *Introduction to Algorithms* (3rd ed.). MIT Press.
-- Sedgewick, R. & Wayne, K. (2011). *Algorithms* (4th ed.). Addison-Wesley.
-- Fruchterman, T. M. J. & Reingold, E. M. (1991). *Graph Drawing by Force-Directed Placement*. SPE, 21(11), 1129–1164.
-
----
-
-## 📝 Licencia
-
-Proyecto académico — Estructura de Datos.
+- Cormen, T. H. et al. (2009). *Introduction to Algorithms* (3.ª ed.). MIT Press.
+- Sedgewick, R. y Wayne, K. (2011). *Algorithms* (4.ª ed.). Addison-Wesley.
+- Fruchterman, T. M. J. y Reingold, E. M. (1991). *Graph Drawing by Force-Directed Placement*. Software: Practice and Experience, 21(11), 1129–1164.
