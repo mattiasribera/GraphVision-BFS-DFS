@@ -90,10 +90,13 @@ Proyecto académico.
 
 - No hay pruebas automatizadas.
 - Toda la interfaz está en un solo formulario (`MainForm.cs`, unas 960 líneas).
-- El repositorio no incluye un archivo de licencia.
 
 ## Referencias
 
 - Cormen, T. H. et al. (2009). *Introduction to Algorithms* (3.ª ed.). MIT Press.
 - Sedgewick, R. y Wayne, K. (2011). *Algorithms* (4.ª ed.). Addison-Wesley.
 - Fruchterman, T. M. J. y Reingold, E. M. (1991). *Graph Drawing by Force-Directed Placement*. Software: Practice and Experience, 21(11), 1129–1164.
+
+## Licencia
+
+Código bajo licencia MIT: ver [`LICENSE`](./LICENSE).
